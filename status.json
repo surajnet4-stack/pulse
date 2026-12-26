@@ -41,8 +41,17 @@
     }
   ],
   "sites": [
-    { "name": "GitHub", "url": "https://github.com/surajnet4-stack" },
-    { "name": "Azure repo", "url": "https://github.com/surajnet4-stack/Azure" },
-    { "name": "Pulse repo", "url": "https://github.com/surajnet4-stack/pulse" }
+    {
+      "name": "GitHub",
+      "url": "https://github.com/surajnet4-stack"
+    },
+    {
+      "name": "Azure repo",
+      "url": "https://github.com/surajnet4-stack/Azure"
+    },
+    {
+      "name": "Pulse repo",
+      "url": "https://github.com/surajnet4-stack/pulse"
+    }
   ]
 }

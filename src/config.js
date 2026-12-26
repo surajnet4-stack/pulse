@@ -46,7 +46,7 @@ const config = {
     info: 0x3ba7b5,
   },
 
-  footer: 'Pulse \u00b7 Made by Frz',
+  footer: 'Pulse · Made by Frz',
 };
 
 /** Music is only on when both Lavalink values are present. */

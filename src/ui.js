@@ -26,10 +26,10 @@ function embed({ title, description, fields = [], color = T.accent, url, thumbna
   return e;
 }
 
-const ok = (description, title = '\u2705 Done') => embed({ title, description, color: T.accent });
-const info = (description, title = '\ud83d\udca1 Pulse') => embed({ title, description, color: T.info });
-const warn = (description, title = '\u26a0\ufe0f Heads up') => embed({ title, description, color: T.warning });
-const error = (description, title = '\u26a0\ufe0f Something went wrong') =>
+const ok = (description, title = '✅ Done') => embed({ title, description, color: T.accent });
+const info = (description, title = '💡 Pulse') => embed({ title, description, color: T.info });
+const warn = (description, title = '⚠️ Heads up') => embed({ title, description, color: T.warning });
+const error = (description, title = '⚠️ Something went wrong') =>
   embed({ title, description, color: T.danger });
 
 /** Yes / no or other short answers. */

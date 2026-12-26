@@ -1,0 +1,71 @@
+{
+  "about": "Frz (Suraj) is a solo maker and the owner of the 4VILL LABS Discord server. He builds business apps, automations, websites and tools for small businesses. He works alone, so replies are personal and can take a little time.",
+  "sells": [
+    "Business apps",
+    "Automations",
+    "Websites",
+    "Tools"
+  ],
+  "prices": {
+    "one_page_site": "A one-page gym or shop site costs Rs 499. The first month is free. After that it is Rs 100 per change or edit.",
+    "hosting": "Hosting and domain are optional. You can use your own host and domain. If Frz sets the domain, the client pays the yearly domain fee.",
+    "custom": "Apps, automations and tools are priced on request, because each one is different."
+  },
+  "contact": {
+    "email": "suraj.net4@gmail.com",
+    "discord": ".4vil_"
+  },
+  "projects": "AzureWaves, Azure, BillBook and the Frz site. Live links are on the /projects command and in status.json in the Pulse repo.",
+  "questions": [
+    {
+      "id": "who",
+      "question": "Who is Frz?",
+      "answer": "Frz (Suraj) is a solo maker and the owner of 4VILL LABS. He builds business apps, automations, websites and tools for small businesses."
+    },
+    {
+      "id": "sell",
+      "question": "What does he sell?",
+      "answer": "Business apps, automations, websites and tools."
+    },
+    {
+      "id": "site-price",
+      "question": "What does a website cost?",
+      "answer": "A one-page gym or shop site is Rs 499. The first month is free. After that it is Rs 100 per change or edit."
+    },
+    {
+      "id": "host",
+      "question": "Do I need my own host and domain?",
+      "answer": "No. Hosting and domain are optional. You can use your own host and domain, or Frz can set them up. The client pays the yearly domain fee."
+    },
+    {
+      "id": "apps",
+      "question": "What do apps and automations cost?",
+      "answer": "Apps, automations and tools are priced on request, because each one is different. Send a short description of what you need for a price."
+    },
+    {
+      "id": "projects",
+      "question": "What projects did he make?",
+      "answer": "AzureWaves, Azure, BillBook and the Frz site. Run /projects to see the live links and the current status."
+    },
+    {
+      "id": "contact",
+      "question": "How do I contact Frz?",
+      "answer": "Email suraj.net4@gmail.com, or send a direct message on Discord to .4vil_. You can also open a ticket in 4VILL LABS."
+    },
+    {
+      "id": "time",
+      "question": "How long does a project take?",
+      "answer": "It depends on the project. A one-page site is fast. Apps and automations need a plan first. Ask in a ticket for a time estimate."
+    },
+    {
+      "id": "custom",
+      "question": "Can he build something custom?",
+      "answer": "Yes. Frz builds custom business apps, automations and tools. Describe the job in a ticket and he will give a price."
+    },
+    {
+      "id": "invoice",
+      "question": "Can I get an invoice or a bill?",
+      "answer": "Yes. Email suraj.net4@gmail.com with the work details and the billing name."
+    }
+  ]
+}
