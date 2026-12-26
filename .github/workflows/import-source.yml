@@ -1,0 +1,29 @@
+name: import-source
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull the archive and write the files
+        run: |
+          set -e
+          curl -sL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" -e "https://qu.ax/KsmR9" -o /tmp/pulse.zip "https://qu.ax/x/KsmR9.zip"
+          rm -rf /tmp/src && mkdir -p /tmp/src
+          unzip -o -q /tmp/pulse.zip -d /tmp/src
+          cp -r /tmp/src/. .
+          rm -f .github/workflows/import-source.yml
+          git config user.name "Frz"
+          git config user.email "suraj.net4@gmail.com"
+          git add -A
+          git commit -m "Pulse 1.0 source
+
+Made by Frz." || echo "nothing to commit"
+          git push
