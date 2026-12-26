@@ -1,0 +1,19 @@
+name: check-dl
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and test the archive
+        run: |
+          curl -fsSL -o /tmp/pulse.zip "https://tmpfiles.org/dl/w1A2NXhOcoRx/pulse.zip"
+          test -s /tmp/pulse.zip
+          unzip -o -q /tmp/pulse.zip -d /tmp/src
+          test -f /tmp/src/index.js
+          echo 1
