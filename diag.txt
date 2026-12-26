@@ -1,4 +1,0 @@
-size 73657
-type Zip archive data, made by v3.0 UNIX, extract using at least 
-unzip ok
-index ok
