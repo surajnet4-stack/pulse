@@ -1,0 +1,8 @@
+step start
+curl code 0
+-rw-r--r-- 1 runner runner 3166 Dec 26 22:08 /tmp/pulse.tar.gz
+/tmp/pulse.tar.gz: HTML document, Unicode text, UTF-8 text
+
+gzip: stdin: not in gzip format
+tar: Child returned status 1
+tar: Error is not recoverable: exiting now
