@@ -12,16 +12,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Pull the archive and write the files
+      - name: Fetch, unpack and push
         run: |
-          curl -sL -o /tmp/pulse.zip "https://tmpfiles.org/dl/w1A2NXhOcoRx/pulse.zip"
-          file /tmp/pulse.zip
+          curl -fsSL -o /tmp/pulse.tar.gz "https://temp.sh/wJHVH/pulse.tar.gz"
+          test -s /tmp/pulse.tar.gz
           rm -rf /tmp/src && mkdir -p /tmp/src
-          unzip -o -q /tmp/pulse.zip -d /tmp/src
+          tar xzf /tmp/pulse.tar.gz -C /tmp/src
+          test -f /tmp/src/index.js
           cp -rf /tmp/src/. .
-          rm -f .github/workflows/import-source.yml .github/workflows/ok-check.yml .import-trigger
+          rm -rf .import .github/workflows/import-source.yml .github/workflows/check-dl.yml .github/workflows/check-write.yml .github/workflows/ok-check.yml .import-trigger .runner-ok
           git config user.name "Frz"
           git config user.email "suraj.net4@gmail.com"
           git add -A
-          git commit -m "Pulse 1.0 source" || echo "nothing to commit"
+          git commit -m "Pulse 1.0 source
+
+Made by Frz." || echo "nothing to commit"
           git push origin HEAD:main
