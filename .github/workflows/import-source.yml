@@ -24,7 +24,5 @@ jobs:
           git config user.name "Frz"
           git config user.email "suraj.net4@gmail.com"
           git add -A
-          git commit -m "Pulse 1.0 source
-
-Made by Frz." || echo "nothing to commit"
+          git commit -m "Pulse 1.0 source - Made by Frz" || echo "nothing to commit"
           git push origin HEAD:main
