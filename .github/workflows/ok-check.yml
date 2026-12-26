@@ -1,0 +1,14 @@
+name: ok-check
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  ok:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hi
+        run: echo hi
