@@ -1,0 +1,48 @@
+{
+  "name": "Pulse",
+  "server": "4VILL LABS",
+  "updated": "2026-12-26",
+  "repo": "https://github.com/surajnet4-stack/pulse",
+  "owner": {
+    "name": "Frz",
+    "discord": ".4vil_",
+    "email": "suraj.net4@gmail.com"
+  },
+  "projects": [
+    {
+      "name": "AzureWaves",
+      "status": "ongoing",
+      "description": "Wave-style audio and visual work. Building now.",
+      "url": "https://github.com/surajnet4-stack?tab=repositories"
+    },
+    {
+      "name": "Azure",
+      "status": "finished",
+      "description": "A light, fast Discord client for Windows 11, written in Rust.",
+      "url": "https://github.com/surajnet4-stack/Azure"
+    },
+    {
+      "name": "BillBook",
+      "status": "ongoing",
+      "description": "Billing and invoice app for small shops.",
+      "url": "https://github.com/surajnet4-stack?tab=repositories"
+    },
+    {
+      "name": "Frz site",
+      "status": "ongoing",
+      "description": "Personal site for Frz: work, services and contact.",
+      "url": "https://github.com/surajnet4-stack?tab=repositories"
+    },
+    {
+      "name": "Pulse",
+      "status": "ongoing",
+      "description": "This Discord bot for 4VILL LABS.",
+      "url": "https://github.com/surajnet4-stack/pulse"
+    }
+  ],
+  "sites": [
+    { "name": "GitHub", "url": "https://github.com/surajnet4-stack" },
+    { "name": "Azure repo", "url": "https://github.com/surajnet4-stack/Azure" },
+    { "name": "Pulse repo", "url": "https://github.com/surajnet4-stack/pulse" }
+  ]
+}
