@@ -9,13 +9,15 @@ const {
   ButtonBuilder,
   ButtonStyle,
   StringSelectMenuBuilder,
+  ChannelType,
+  PermissionsBitField,
 } = require('discord.js');
 const config = require('../config');
 const db = require('../db');
 const ui = require('../ui');
 const { getStatus, countProjects, checkSites } = require('../status');
 const { getFaq, ask } = require('../ai');
-const { cut, resolveChannel } = require('../utils');
+const { cut, resolveChannel, isOwner, isStaff, UsageError } = require('../utils');
 
 const BADGES = { finished: '🟢 Finished', ongoing: '🟡 Ongoing', pending: '⚪ Pending' };
 
@@ -72,8 +74,9 @@ const help = {
       description: `${prefixText}\nSlash commands always work: type \`/\` and pick a command.`,
       fields,
       thumbnail: ctx.client.user.displayAvatarURL(),
+      image: ui.attached('banner.png'),
     });
-    return ctx.reply({ embeds: [embed] });
+    return ctx.reply({ embeds: [embed], files: [ui.asset('banner.png')] });
   },
 };
 
@@ -254,8 +257,7 @@ const faq = {
   },
 };
 
-const askCommand = {
-  name: 'ask',
+const askCommand = {  name: 'ask',
   aliases: ['question'],
   description: 'Ask the AI a question. It answers only from the FAQ file.',
   usage: 'ask <question>',
@@ -293,4 +295,74 @@ const askCommand = {
  * unless it is mentioned or asked. This keeps the server clean.
  */
 
-module.exports = [help, ping, about, projects, statusCommand, faq, askCommand];
+/**
+ * /say <text> [#channel]
+ * Posts a plain message as Pulse. No embed and no footer.
+ * Owner and staff only.
+ */
+const say = {
+  name: 'say',
+  description: 'Post a message as Pulse.',
+  usage: 'say <text> [#channel]',
+  category: 'Utility',
+  slashBuilder: (builder) => builder
+    .addStringOption((o) => o
+      .setName('message')
+      .setDescription('What Pulse should say')
+      .setRequired(true)
+      .setMaxLength(2000))
+    .addChannelOption((o) => o
+      .setName('channel')
+      .setDescription('Where to post it (default: this channel)')
+      .setRequired(false)
+      .addChannelTypes(ChannelType.GuildText)),
+  parseSlash(interaction) {
+    const picked = interaction.options.getChannel('channel');
+    const channel = picked
+      ? interaction.guild.channels.cache.get(picked.id) || null
+      : null;
+    return { message: interaction.options.getString('message') || '', channel };
+  },
+  parseText(ctx) {
+    // "say hello there #general" - a trailing channel mention is optional.
+    let text = String(ctx.rest || '').trim();
+    let channel = null;
+    const match = text.match(/<#(\d{15,25})>\s*$/);
+    if (match) {
+      channel = ctx.guild.channels.cache.get(match[1]) || null;
+      text = text.slice(0, match.index).trim();
+    }
+    return { message: text, channel };
+  },
+  async run(ctx) {
+    if (!isOwner(ctx.member) && !isStaff(ctx.member)) {
+      if (ctx.interaction) {
+        return ctx.interaction.reply({ content: 'You cannot use this command.', ephemeral: true });
+      }
+      const sent = await ctx.channel.send({ content: 'You cannot use this command.' }).catch(() => null);
+      if (sent) setTimeout(() => sent.delete().catch(() => null), 6000);
+      return sent;
+    }
+
+    const text = String(ctx.params.message || '').trim();
+    if (!text) throw new UsageError('Write the message first.\n**Example:** `say Welcome to 4VILL LABS.`');
+
+    const target = ctx.params.channel || ctx.channel;
+    if (!target || target.type !== ChannelType.GuildText) throw new UsageError('Pick a normal text channel.');
+    if (target.guild && target.guild.id !== ctx.guild.id) throw new UsageError('Pick a channel of this server.');
+
+    const me = ctx.guild.members.me;
+    if (!me || !target.permissionsFor(me)?.has(PermissionsBitField.Flags.SendMessages)) {
+      throw new UsageError(`I cannot send messages in ${target}.`);
+    }
+
+    await target.send({ content: text });
+
+    if (ctx.interaction) return ctx.interaction.reply({ content: 'Sent.', ephemeral: true });
+    const done = await ctx.channel.send({ content: 'Sent.' }).catch(() => null);
+    if (done) setTimeout(() => done.delete().catch(() => null), 5000);
+    return done;
+  },
+};
+
+module.exports = [help, ping, about, projects, statusCommand, faq, askCommand, say];

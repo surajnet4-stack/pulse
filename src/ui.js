@@ -26,11 +26,11 @@ function embed({ title, description, fields = [], color = T.accent, url, thumbna
   return e;
 }
 
+// Short titles, one emoji each, so every reply reads the same.
 const ok = (description, title = '✅ Done') => embed({ title, description, color: T.accent });
 const info = (description, title = '💡 Pulse') => embed({ title, description, color: T.info });
 const warn = (description, title = '⚠️ Heads up') => embed({ title, description, color: T.warning });
-const error = (description, title = '⚠️ Something went wrong') =>
-  embed({ title, description, color: T.danger });
+const error = (description, title = '⚠️ Snag') => embed({ title, description, color: T.danger });
 
 /** Yes / no or other short answers. */
 const success = ok;

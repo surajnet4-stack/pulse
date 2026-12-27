@@ -57,7 +57,7 @@ for (const name of [
   'setup', 'prefix', 'about', 'projects', 'status', 'faq', 'ask', 'poll',
   'ban', 'kick', 'timeout', 'warn', 'warns', 'unwarn', 'clear', 'slowmode',
   'lock', 'unlock', 'unban', 'softban', 'note', 'role', 'admin', 'mod', 'guest',
-  'ticket', 'play', 'skip', 'stop', 'queue', 'help', 'ping',
+  'ticket', 'play', 'skip', 'stop', 'queue', 'help', 'ping', 'say',
 ]) {
   assert.ok(registry.find(name), `missing command: ${name}`);
 }

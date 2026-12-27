@@ -65,7 +65,7 @@ async function replyError(target, err, source) {
   if (!friendly) logError(source, err);
   const text = friendly
     ? err.message
-    : 'That did not work. Try again in a moment. If it keeps failing, tell Frz: suraj.net4@gmail.com';
+    : 'Pulse hit a snag. Try again in a moment. Still stuck? Email Frz: suraj.net4@gmail.com';
   const payload = { embeds: [ui.error(text)], ephemeral: true };
 
   try {
@@ -86,7 +86,11 @@ async function replyError(target, err, source) {
 async function handleSlash(interaction, client) {
   const command = registry.find(interaction.commandName);
   if (!command) {
-    return interaction.reply({ embeds: [ui.error('I do not know that command. Try `/help`.')], ephemeral: true });
+    const guess = registry.suggest(interaction.commandName);
+    const hint = guess
+      ? `Did you mean \`/${guess.name}\`? Try \`/help\`.`
+      : 'Try `/help`.';
+    return interaction.reply({ embeds: [ui.error(`I do not know that command. ${hint}`, '🤔 Unknown command')], ephemeral: true });
   }
   if (!interaction.guild) {
     return interaction.reply({ embeds: [ui.error('Pulse only works inside a server.')], ephemeral: true });

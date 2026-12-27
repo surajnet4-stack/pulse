@@ -55,9 +55,43 @@ function slashData() {
   return commands.map((command) => buildSlash(command).toJSON());
 }
 
+/** Edit distance, used to guess the command a typo meant. */
+function distance(a, b) {
+  const rows = [];
+  for (let i = 0; i <= a.length; i += 1) {
+    rows[i] = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      rows[i][j] = i === 0
+        ? j
+        : Math.min(
+          rows[i - 1][j] + 1,
+          rows[i][j - 1] + 1,
+          rows[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+        );
+    }
+  }
+  return rows[a.length][b.length];
+}
+
+/** The closest command to a name, or null when nothing is close enough. */
+function suggest(name) {
+  const key = String(name || '').toLowerCase();
+  if (!key) return null;
+  let best = null;
+  let bestScore = Infinity;
+  for (const command of commands) {
+    const score = distance(key, command.name);
+    if (score < bestScore) {
+      bestScore = score;
+      best = command;
+    }
+  }
+  return bestScore <= Math.max(2, Math.floor(key.length / 3)) ? best : null;
+}
+
 /** Text-only commands (used by help and the parser). */
 function aliasesOf(command) {
   return command.aliases || [];
 }
 
-module.exports = { all, find, slashData, aliasesOf, commands };
+module.exports = { all, find, suggest, slashData, aliasesOf, commands };
